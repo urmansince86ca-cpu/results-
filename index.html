@@ -535,6 +535,19 @@ picks.push(
 picks.sort((a,b)=>b.date.localeCompare(a.date));
 picks.push({"date":"2026-11-26","sport":"NFL","pick":"D’Andre Swift Over 48.5 rushing yards (-115) · risk 5u","score":"65 rushing yards on 9 carries at Detroit · VIP pick posted Nov. 24","outcome":"WIN","cents":435,"estimated":false});
 picks.sort((a,b)=>b.date.localeCompare(a.date));
+picks.push(
+{"date":"2026-11-29","sport":"NFL","pick":"Colts +4 (+110) · 3u","score":"Giants 34, Colts 30","outcome":"PUSH","cents":0,"estimated":false},
+{"date":"2026-11-29","sport":"NFL","pick":"Vikings -7 (+110) · risk 3u","score":"Vikings 28, Falcons 14","outcome":"WIN","cents":330,"estimated":false},
+{"date":"2026-11-29","sport":"NFL","pick":"Saints +9 (+105) · risk 3u","score":"Bengals 19, Saints 9","outcome":"LOSS","cents":-300,"estimated":false},
+{"date":"2026-11-29","sport":"NFL","pick":"Patriots -4.5 (+140) · risk 3u","score":"Patriots 35, Chargers 10","outcome":"WIN","cents":420,"estimated":false},
+{"date":"2026-11-29","sport":"NCAAB","pick":"Boise State vs North Dakota State Under 153.5 (+110)","score":"Boise State 97, North Dakota State 73 (170 total) · stake unconfirmed","outcome":"LOSS","cents":null,"estimated":false},
+{"date":"2026-11-29","sport":"NCAAB","pick":"Morehead State +12.5 (+104)","score":"East Tennessee State 81, Morehead State 77 · stake unconfirmed","outcome":"WIN","cents":null,"estimated":false},
+{"date":"2026-11-29","sport":"NCAAB","pick":"Dayton vs Memphis Over 153.5 (+111)","score":"Dayton 78, Memphis 70 (148 total) · stake unconfirmed","outcome":"LOSS","cents":null,"estimated":false},
+{"date":"2026-11-29","sport":"NCAAB","pick":"James Madison vs William & Mary Under 159.5 (+104)","score":"James Madison 90, William & Mary 86 (176 total) · stake unconfirmed","outcome":"LOSS","cents":null,"estimated":false},
+{"date":"2026-11-29","sport":"NFL","pick":"Jets -13.5 (+250) · risk 5u","score":"Jets 23, Dolphins 12","outcome":"LOSS","cents":-500,"estimated":false},
+{"date":"2026-11-29","sport":"NBA","pick":"Clippers +4.5 (-120) · risk 30u","score":"Warriors 105, Clippers 103","outcome":"WIN","cents":2500,"estimated":false}
+);
+
 const historicalPicks=picks.slice();
 const AUTO_REPO='urmansince86ca-cpu/results-';
 const AUTO_DIR='data/picks';
@@ -699,7 +712,7 @@ function renderSharedCalendar(){
  const cell=document.createElement('div');cell.className='pp-dub-day '+(has?(net>0?'win':net<0?'loss':'empty'):'empty');
  const num=document.createElement('strong');num.textContent=day;const value=document.createElement('small');value.textContent=has?format(net):'—';cell.append(num,value);cell.setAttribute('aria-label',key+': '+(has?format(net):'No graded picks recorded'));grid.appendChild(cell);
  }
- const dates=picks.filter(p=>p.outcome!=='PENDING').map(p=>p.date).sort();document.getElementById('pp-calendar-note').textContent='Latest listed pick: '+(dates[dates.length-1]||'none')+'. October 2026 total includes a separate +187u DubClub aggregate not allocated to individual calendar days or sports. November 1, 2, 3 and 5 use official DubClub daily summaries; other days use itemized graded results. The October DubClub aggregate is tracked separately from sport-level picks. A dash means no picks recorded. A 0.00u day may contain pending picks; unsettled selections are excluded from published results and performance totals.';
+ const dates=picks.filter(p=>p.outcome!=='PENDING').map(p=>p.date).sort();document.getElementById('pp-calendar-note').textContent='Latest listed pick: '+(dates[dates.length-1]||'none')+'. October 2026 total includes a separate +187u DubClub aggregate not allocated to individual calendar days or sports. November 1, 2, 3 and 5 use official DubClub daily summaries; other days use itemized graded results. The October DubClub aggregate is tracked separately from sport-level picks. A dash means no picks recorded. A 0.00u day may contain pending picks; unsettled selections are excluded from published results and performance totals. November 29 units are partial and exclude four college basketball picks awaiting stake confirmation.';
 }
 document.getElementById('pp-calendar-prev').onclick=()=>{calendarMonth--;if(calendarMonth<0){calendarMonth=11;calendarYear--;}renderSharedCalendar();};
 document.getElementById('pp-calendar-next').onclick=()=>{calendarMonth++;if(calendarMonth>11){calendarMonth=0;calendarYear++;}renderSharedCalendar();};
