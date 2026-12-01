@@ -740,12 +740,19 @@ ppRenderRollingPerformance();
 
 window.addEventListener('resize',()=>{if($('year-filter').value==='2026')drawChart(subset(selectedSport));});
 
-let calendarYear=2026,calendarMonth=10;
+const currentCalendarDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', year: 'numeric', month: 'numeric'
+}).formatToParts(new Date());
+let calendarYear = Number(currentCalendarDate.find(part => part.type === 'year').value);
+let calendarMonth = Number(currentCalendarDate.find(part => part.type === 'month').value) - 1;
 function renderSharedCalendar(){
  const rows=picks.filter(p=>p.outcome!=='PENDING'&&p.date.slice(0,7)===calendarYear+'-'+String(calendarMonth+1).padStart(2,'0'));
  const daily=new Map();rows.forEach(p=>{if(!daily.has(p.date))daily.set(p.date,0);daily.set(p.date,daily.get(p.date)+countedCents(p,rows));});
  document.getElementById('pp-calendar-month').textContent=new Date(Date.UTC(calendarYear,calendarMonth,1)).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
- document.getElementById('pp-calendar-total').textContent=format(stats(rows).net+(calendarYear===2026&&calendarMonth===9?DUBCLUB_OCT_2026_NET:0));
+ const monthTotal = document.getElementById('pp-calendar-total');
+ const octoberAggregate = calendarYear === 2026 && calendarMonth === 9 ? DUBCLUB_OCT_2026_NET : 0;
+ monthTotal.hidden = rows.length === 0 && octoberAggregate === 0;
+ monthTotal.textContent = monthTotal.hidden ? '' : format(stats(rows).net + octoberAggregate);
  const grid=document.getElementById('pp-calendar-days');grid.replaceChildren();
  const offset=(new Date(Date.UTC(calendarYear,calendarMonth,1)).getUTCDay()+6)%7;
  for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');grid.appendChild(blank);}
@@ -753,9 +760,9 @@ function renderSharedCalendar(){
  for(let day=1;day<=count;day++){
  const key=calendarYear+'-'+String(calendarMonth+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),has=daily.has(key),net=daily.get(key)||0;
  const cell=document.createElement('div');cell.className='pp-dub-day '+(has?(net>0?'win':net<0?'loss':'empty'):'empty');
- const num=document.createElement('strong');num.textContent=day;const value=document.createElement('small');value.textContent=has?format(net):'—';cell.append(num,value);cell.setAttribute('aria-label',key+': '+(has?format(net):'No graded picks recorded'));grid.appendChild(cell);
+ const num=document.createElement('strong');num.textContent=day;const value=document.createElement('small');value.textContent=has?format(net):'';cell.append(num,value);cell.setAttribute('aria-label',key+': '+(has?format(net):'No graded picks recorded'));grid.appendChild(cell);
  }
- const dates=picks.filter(p=>p.outcome!=='PENDING').map(p=>p.date).sort();document.getElementById('pp-calendar-note').textContent='Latest listed pick: '+(dates[dates.length-1]||'none')+'. October 2026 total includes a separate +187u DubClub aggregate not allocated to individual calendar days or sports. November 1, 2, 3 and 5 use official DubClub daily summaries; other days use itemized graded results. The October DubClub aggregate is tracked separately from sport-level picks. A dash means no picks recorded. A 0.00u day may contain pending picks; unsettled selections are excluded from published results and performance totals. November 29 units are partial and exclude four college basketball picks awaiting stake confirmation.';
+ const dates=picks.filter(p=>p.outcome!=='PENDING').map(p=>p.date).sort();document.getElementById('pp-calendar-note').textContent='Latest listed pick: '+(dates[dates.length-1]||'none')+'. October 2026 total includes a separate +187u DubClub aggregate not allocated to individual calendar days or sports. November 1, 2, 3 and 5 use official DubClub daily summaries; other days use itemized graded results. The October DubClub aggregate is tracked separately from sport-level picks. Blank days have no graded picks. A 0.00u day may contain pending picks; unsettled selections are excluded from published results and performance totals. November 29 units are partial and exclude four college basketball picks awaiting stake confirmation.';
 }
 document.getElementById('pp-calendar-prev').onclick=()=>{calendarMonth--;if(calendarMonth<0){calendarMonth=11;calendarYear--;}renderSharedCalendar();};
 document.getElementById('pp-calendar-next').onclick=()=>{calendarMonth++;if(calendarMonth>11){calendarMonth=0;calendarYear++;}renderSharedCalendar();};
