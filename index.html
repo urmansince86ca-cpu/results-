@@ -244,7 +244,7 @@ body.pp-calendar-only> *{display:none!important}body.pp-calendar-only>#pp-shared
 <div class="results-shell">
 <div role="note" style="margin:16px 0 20px;padding:20px 22px;border:3px solid #d5aa61;border-radius:14px;background:#10243b;color:#fffaf0;box-shadow:0 7px 20px rgba(0,0,0,.12);text-align:center">
   <div style="font-size:clamp(19px,3vw,27px);font-weight:950;letter-spacing:.4px;color:#ffda90">VARIABLE STAKES · HOW TO READ THE RECORD</div>
-  <div style="font-size:14px;font-weight:650;margin-top:8px;line-height:1.5">Stakes vary by pick and can exceed 3 units. The 2026 total combines individual picks with DubClub daily summaries for selected November dates, the December 15 Telegram-reported daily net, and a separate +187u October total. December 15 sport-level net units are partial pending confirmation of four stakes. The October figure is excluded from daily cells and individual sports. Units describe the published record. Your own results depend on the odds and stakes you use.</div>
+  <div style="font-size:14px;font-weight:650;margin-top:8px;line-height:1.5">Stakes vary by pick and can exceed 3 units. The 2026 total combines individual picks with DubClub daily summaries for selected November dates and a separate +187u October total. The October figure is excluded from daily cells and individual sports. Units describe the published record. Your own results depend on the odds and stakes you use.</div>
 </div>
 <section class="results-hero"><div><div class="eyebrow">PROFESSOR’S PICKS / TRACK RECORD</div><h1>Track <span>Record</span></h1><p>Explore net units and individual picks across every tracked sport. Start with the latest results, then filter the ledger to look back.</p></div><div class="hero-actions"><a class="vip-cta" href="https://professorspicks.com/vip-pricing" target="_top">View VIP Pricing →</a><small>Compare plans and see what’s included</small></div></section>
 
@@ -666,14 +666,13 @@ picks.push(
 {"date":"2026-12-07","sport":"NHL","pick":"New York Rangers ML (+130) · risk 20u (separate entry)","score":"User-confirmed LOSS","outcome":"LOSS","cents":-2000,"estimated":false}
 );
 
-/* December 15–16 Telegram picks; December 15 reported total replaces itemized net for overall totals. */
+/* December 15–16 Telegram picks: user confirmed all eight at 3u risk. */
 picks.push(
-{"date":"2026-12-15","sport":"NHL","pick":"Detroit Red Wings ML (-105) · stake unconfirmed","score":"Detroit 3, Los Angeles 0","outcome":"WIN","cents":null,"estimated":false},
-{"date":"2026-12-15","sport":"NHL","pick":"Dallas Stars ML (-120) · stake unconfirmed","score":"Washington 3, Dallas 1","outcome":"LOSS","cents":null,"estimated":false},
-{"date":"2026-12-15","sport":"NBA","pick":"Cleveland Cavaliers +5 (-110) · stake unconfirmed","score":"San Antonio 117, Cleveland 113","outcome":"WIN","cents":null,"estimated":false},
-{"date":"2026-12-15","sport":"NHL","pick":"New York Islanders ML (+105) · stake unconfirmed","score":"NY Islanders 3, Utah 2 (OT)","outcome":"WIN","cents":null,"estimated":false},
-{"date":"2026-12-15","sport":"NHL","pick":"New York Islanders +1.5 (-180) · risk 80u","score":"NY Islanders 3, Utah 2 (OT)","outcome":"WIN","cents":4444,"estimated":false},
-{"date":"2026-12-15","sport":"ALL","pick":"Telegram reported daily net · +7.24u (four stakes unconfirmed; sport subtotals partial)","score":"Reported in December 16 Telegram post; not added to itemized net","outcome":"SUMMARY","cents":724,"estimated":false},
+{"date":"2026-12-15","sport":"NHL","pick":"Detroit Red Wings ML (-105) · risk 3u","score":"Detroit 3, Los Angeles 0","outcome":"WIN","cents":286,"estimated":false},
+{"date":"2026-12-15","sport":"NHL","pick":"Dallas Stars ML (-120) · risk 3u","score":"Washington 3, Dallas 1","outcome":"LOSS","cents":-300,"estimated":false},
+{"date":"2026-12-15","sport":"NBA","pick":"Cleveland Cavaliers +5 (-110) · risk 3u","score":"San Antonio 117, Cleveland 113","outcome":"WIN","cents":273,"estimated":false},
+{"date":"2026-12-15","sport":"NHL","pick":"New York Islanders ML (+105) · risk 3u","score":"NY Islanders 3, Utah 2 (OT)","outcome":"WIN","cents":315,"estimated":false},
+{"date":"2026-12-15","sport":"NHL","pick":"New York Islanders +1.5 (-180) · risk 3u","score":"NY Islanders 3, Utah 2 (OT)","outcome":"WIN","cents":167,"estimated":false},
 {"date":"2026-12-16","sport":"NBA","pick":"Los Angeles Clippers +4 (-110) · risk 3u","score":"Charlotte 109, LA Clippers 86","outcome":"LOSS","cents":-300,"estimated":false},
 {"date":"2026-12-16","sport":"NBA","pick":"Cleveland Cavaliers +5 (-110) · risk 3u","score":"Cleveland 130, Orlando 112","outcome":"WIN","cents":273,"estimated":false},
 {"date":"2026-12-16","sport":"NBA","pick":"Toronto Raptors ML (-117) · risk 3u","score":"San Antonio 106, Toronto 93","outcome":"LOSS","cents":-300,"estimated":false}
@@ -850,7 +849,7 @@ function renderSharedCalendar(){
  const cell=document.createElement('div');cell.className='pp-dub-day '+(has?(net>0?'win':net<0?'loss':'empty'):'empty');
  const num=document.createElement('strong');num.textContent=day;const value=document.createElement('small');value.textContent=has?format(net):'';cell.append(num,value);cell.setAttribute('aria-label',key+': '+(has?format(net):'No graded picks recorded'));grid.appendChild(cell);
  }
- const dates=picks.filter(p=>p.outcome!=='PENDING').map(p=>p.date).sort();document.getElementById('pp-calendar-note').textContent='Latest listed pick: '+(dates[dates.length-1]||'none')+'. October 2026 total includes a separate +187u DubClub aggregate not allocated to individual calendar days or sports. Selected November dates use DubClub daily summaries; December 15 uses the Telegram-reported +7.24u pending reconciliation of four stakes. December 15 sport subtotals are partial. Other days use itemized graded results. The October DubClub aggregate is tracked separately from sport-level picks. Blank days have no graded picks. A 0.00u day may contain pending picks; unsettled selections are excluded from published results and performance totals. November 29 units are partial and exclude four college basketball picks awaiting stake confirmation.';
+ const dates=picks.filter(p=>p.outcome!=='PENDING').map(p=>p.date).sort();document.getElementById('pp-calendar-note').textContent='Latest listed pick: '+(dates[dates.length-1]||'none')+'. October 2026 total includes a separate +187u DubClub aggregate not allocated to individual calendar days or sports. Selected November dates use DubClub daily summaries; other days use itemized graded results. December 15 uses the confirmed 3u stakes and listed odds, totaling +7.41u using per-pick rounding (the original Telegram post stated +7.24u). The October DubClub aggregate is tracked separately from sport-level picks. Blank days have no graded picks. A 0.00u day may contain pending picks; unsettled selections are excluded from published results and performance totals. November 29 units are partial and exclude four college basketball picks awaiting stake confirmation.';
 }
 document.getElementById('pp-calendar-prev').onclick=()=>{calendarMonth--;if(calendarMonth<0){calendarMonth=11;calendarYear--;}renderSharedCalendar();};
 document.getElementById('pp-calendar-next').onclick=()=>{calendarMonth++;if(calendarMonth>11){calendarMonth=0;calendarYear++;}renderSharedCalendar();};
