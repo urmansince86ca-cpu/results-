@@ -692,6 +692,19 @@ picks.push(
 {"date":"2026-12-19","sport":"NHL","pick":"Toronto Maple Leafs +1.5 (-180) · risk 3u","score":"Tampa Bay 5, Toronto 1","outcome":"LOSS","cents":-300,"estimated":false}
 );
 
+/* December 20–21, 2026: owner-supplied VIP screenshot and reported selections; 3u risk per single, 1.5u risk on five-leg parlay. */
+picks.push(
+{"date":"2026-12-20","sport":"NFL","pick":"Tennessee Titans (-115) · risk 3u","score":"Tennessee 20, Indianapolis 14; market/line not specified","outcome":"WIN","cents":261,"estimated":false},
+{"date":"2026-12-21","sport":"NBA","pick":"Charlotte Hornets ML (+104) · risk 3u","score":"Charlotte 107, Philadelphia 96","outcome":"WIN","cents":312,"estimated":false},
+{"date":"2026-12-21","sport":"NBA","pick":"Cleveland Cavaliers ML (-121) · risk 3u","score":"Cleveland 107, New York 100","outcome":"WIN","cents":248,"estimated":false},
+{"date":"2026-12-21","sport":"NCAAB","pick":"Illinois Chicago -8.5 (-116) · risk 3u","score":"UIC 71, Missouri State 49","outcome":"WIN","cents":259,"estimated":false},
+{"date":"2026-12-21","sport":"NCAAB","pick":"Green Bay +4.5 (-102) · risk 3u","score":"South Dakota State 77, Green Bay 76","outcome":"WIN","cents":294,"estimated":false},
+{"date":"2026-12-21","sport":"NCAAB","pick":"Monmouth ML (-115) · risk 3u","score":"Monmouth 70, Cornell 66","outcome":"WIN","cents":261,"estimated":false},
+{"date":"2026-12-21","sport":"PARLAY","pick":"5-leg parlay: Charlotte ML / Cleveland ML / UIC -8.5 / Green Bay +4.5 / Monmouth ML (+2468) · risk 1.5u","score":"All five legs won","outcome":"WIN","cents":3702,"estimated":false},
+{"date":"2026-12-21","sport":"NBA","pick":"LeBron James Over 13.5 first-half points (-110) · risk 3u","score":"User-confirmed WIN","outcome":"WIN","cents":273,"estimated":false}
+);
+picks.sort((a,b)=>b.date.localeCompare(a.date));
+
 const historicalPicks=picks.slice();
 const AUTO_REPO='urmansince86ca-cpu/results-';
 const AUTO_DIR='data/picks';
@@ -765,7 +778,7 @@ function refreshAutoResults(){
  const totals=stats(subset('all').filter(p=>p.outcome!=='PENDING')),header=document.getElementById('headerNetProfit');header.textContent=format(totals.net+DUBCLUB_OCT_2026_NET);header.className='bankroll-value '+tone(totals.net+DUBCLUB_OCT_2026_NET);
  render();renderSharedCalendar();
 }
-const sportNames={all:'All sports',NFL:'NFL',NCAAF:'NCAAF',MLB:'MLB',NBA:'NBA',WNBA:'WNBA',NCAAB:'NCAAB',NHL:'NHL',SOCCER:'Soccer',MMA:'MMA / UFC',TENNIS:'Tennis',GOLF:'Golf',CFL:'CFL',NASCAR:'NASCAR'};
+const sportNames={all:'All sports',NFL:'NFL',NCAAF:'NCAAF',MLB:'MLB',NBA:'NBA',WNBA:'WNBA',NCAAB:'NCAAB',NHL:'NHL',SOCCER:'Soccer',MMA:'MMA / UFC',TENNIS:'Tennis',GOLF:'Golf',CFL:'CFL',NASCAR:'NASCAR',PARLAY:'Mixed-sport parlays'};
 const DUBCLUB_OCT_2026_NET=18700; // October aggregate, not individual website picks
 const history={2025:21440,2024:18115,2023:13460,2022:26256};
 let selectedSport='all',limit=50;
