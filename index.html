@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Includes December 9–16, 2026 results. -->
+<!-- Includes results through December 26, 2026. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -721,7 +721,9 @@ picks.push(
 {"date":"2026-12-25","sport":"NFL","pick":"Buffalo Bills at Denver Broncos — 2H Over 27 (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":273,"estimated":false},
 {"date":"2026-12-25","sport":"NFL","pick":"Buffalo Bills at Denver Broncos — 1H Under 25.5 (+100) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":300,"estimated":false},
 {"date":"2026-12-25","sport":"NFL","pick":"Denver Broncos 1H +2.5 (+100) · risk 3u","score":"Owner-provided graded ticket","outcome":"LOSS","cents":-300,"estimated":false},
-{"date":"2026-12-25","sport":"NFL","pick":"Green Bay Packers +3.5 (-125) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":240,"estimated":false}
+{"date":"2026-12-25","sport":"NFL","pick":"Green Bay Packers +3.5 (-125) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":240,"estimated":false},
+{"date":"2026-12-26","sport":"NCAAF","pick":"James Madison 1H -4.5 (-110) · risk 3u","score":"Owner-confirmed graded ticket","outcome":"WIN","cents":273,"estimated":false},
+{"date":"2026-12-26","sport":"NCAAF","pick":"Northwestern -1 (-110) · risk 3u","score":"Owner-confirmed graded ticket","outcome":"WIN","cents":273,"estimated":false}
 );
 picks.sort((a,b)=>b.date.localeCompare(a.date));
 
@@ -828,7 +830,7 @@ const annualStats=stats(subset('all').filter(p=>p.outcome!=='PENDING'));
 $('headerNetProfit').textContent=format(annualStats.net+DUBCLUB_OCT_2026_NET);
 $('headerNetProfit').className='bankroll-value '+tone(annualStats.net+18700);
 const tabWrap=$('sport-tabs');
-Object.keys(sportNames).forEach(sport=>{const st=stats(subset(sport).filter(p=>p.outcome!=='PENDING')),button=document.createElement('button');button.type='button';button.className='sport-tab';button.dataset.sport=sport;button.setAttribute('aria-pressed',String(sport==='all'));button.innerHTML='<span class="sport-label">'+esc(sportNames[sport])+'</span><span class="sport-total '+tone(st.net)+'">'+format(st.net)+'</span><span class="sport-record">'+st.w+'–'+st.l+'–'+st.p+' W–L–P</span>';button.addEventListener('click',()=>{selectedSport=sport;$('year-filter').value='2026';$('month-filter').value='all';limit=50;render();});tabWrap.appendChild(button);});
+Object.keys(sportNames).forEach(sport=>{const st=stats(subset(sport).filter(p=>p.outcome!=='PENDING'));if(sport==='all')st.net+=DUBCLUB_OCT_2026_NET;const button=document.createElement('button');button.type='button';button.className='sport-tab';button.dataset.sport=sport;button.setAttribute('aria-pressed',String(sport==='all'));button.innerHTML='<span class="sport-label">'+esc(sportNames[sport])+'</span><span class="sport-total '+tone(st.net)+'">'+format(st.net)+'</span><span class="sport-record">'+st.w+'–'+st.l+'–'+st.p+' W–L–P</span>';button.addEventListener('click',()=>{selectedSport=sport;$('year-filter').value='2026';$('month-filter').value='all';limit=50;render();});tabWrap.appendChild(button);});
 function drawChart(list){
 const days=new Map();list.forEach(p=>{days.set(p.date,(days.get(p.date)||0)+countedCents(p,list));});if(selectedSport==='all')days.set('2026-10-31',(days.get('2026-10-31')||0)+DUBCLUB_OCT_2026_NET);const sorted=[...days.entries()].sort((a,b)=>a[0].localeCompare(b[0]));let sum=0;const pts=[{date:'2026-01-01',units:0}];sorted.forEach(([date,value])=>{sum+=value;pts.push({date,units:sum/100});});
 const mobile=window.innerWidth<600,W=mobile?500:1000,H=270,L=65,R=20,T=22,B=42,start=Date.UTC(2026,0,1),end=Date.UTC(2026,11,31),values=pts.map(p=>p.units),low=Math.min(0,...values),high=Math.max(0,...values),pad=Math.max((high-low)*.12,2),min=low-pad,max=high+pad;
@@ -855,7 +857,7 @@ const monthNames=['All months','January','February','March','April','May','June'
 $('load-more').addEventListener('click',()=>{limit+=50;render();});$('year-filter').addEventListener('change',()=>{limit=50;render();});$('month-filter').addEventListener('change',()=>{limit=50;render();});
 function clock(){$('live-time').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZoneName:'short'});}clock();setInterval(clock,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)clock();});render();loadAutoPicks();setInterval(loadAutoPicks,300000);
 function ppRenderRollingPerformance(){
- const today=new Date();const utcToday=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const utcToday=Date.parse(today+'T00:00:00Z');
  [7,30].forEach(days=>{
   const start=new Date(utcToday-(days-1)*86400000).toISOString().slice(0,10);
   const end=new Date(utcToday).toISOString().slice(0,10);
