@@ -707,6 +707,22 @@ picks.push(
 picks.push({"date":"2026-12-22","sport":"NBA","pick":"Washington Wizards ML (+105) · risk 3u","score":"User-confirmed WIN","outcome":"WIN","cents":315,"estimated":false});
 /* December 23, 2026: owner-confirmed result and risk; matchup as reported. */
 picks.push({"date":"2026-12-23","sport":"NCAAF","pick":"Liberty vs. Jacksonville State — 1Q Under 7.5 (-110) · risk 3u (matchup as reported)","score":"Owner-confirmed WIN; matchup not independently verified","outcome":"WIN","cents":273,"estimated":false});
+/* December 24–25, 2026 — owner-supplied graded tickets; owner-confirmed 3u flat risk per selection. */
+picks.push(
+{"date":"2026-12-24","sport":"NFL","pick":"Houston Texans at Philadelphia Eagles — Under 35.5 (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":273,"estimated":false},
+{"date":"2026-12-24","sport":"NFL","pick":"Houston Texans at Philadelphia Eagles — 1H Under 17.5 (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":273,"estimated":false},
+{"date":"2026-12-24","sport":"NCAAF","pick":"San Diego State 1H +3.5 (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":273,"estimated":false},
+{"date":"2026-12-24","sport":"NCAAF","pick":"Tulane 1H PK (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"LOSS","cents":-300,"estimated":false},
+{"date":"2026-12-24","sport":"NCAAF","pick":"UNLV -2.5 (-135) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":222,"estimated":false},
+{"date":"2026-12-24","sport":"NCAAF","pick":"Wyoming vs. Tulane — Over 45.5 (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":273,"estimated":false},
+{"date":"2026-12-24","sport":"NCAAF","pick":"Tulane +1 (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"LOSS","cents":-300,"estimated":false},
+{"date":"2026-12-24","sport":"NFL","pick":"Philadelphia Eagles +7.5 (-135) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":222,"estimated":false},
+{"date":"2026-12-25","sport":"NFL","pick":"Los Angeles Rams at Seattle Seahawks — Under 38.5 (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":273,"estimated":false},
+{"date":"2026-12-25","sport":"NFL","pick":"Buffalo Bills at Denver Broncos — 2H Over 27 (-110) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":273,"estimated":false},
+{"date":"2026-12-25","sport":"NFL","pick":"Buffalo Bills at Denver Broncos — 1H Under 25.5 (+100) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":300,"estimated":false},
+{"date":"2026-12-25","sport":"NFL","pick":"Denver Broncos 1H +2.5 (+100) · risk 3u","score":"Owner-provided graded ticket","outcome":"LOSS","cents":-300,"estimated":false},
+{"date":"2026-12-25","sport":"NFL","pick":"Green Bay Packers +3.5 (-125) · risk 3u","score":"Owner-provided graded ticket","outcome":"WIN","cents":240,"estimated":false}
+);
 picks.sort((a,b)=>b.date.localeCompare(a.date));
 
 const historicalPicks=picks.slice();
