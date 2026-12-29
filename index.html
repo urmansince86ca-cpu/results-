@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Includes results through December 27, 2026. -->
+<!-- Includes results through December 28, 2026. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -727,6 +727,13 @@ picks.push(
 );
 /* December 27, 2026 — owner-confirmed winner; 3u flat risk. */
 picks.push({"date":"2026-12-27","sport":"NFL","pick":"Jacksonville Jaguars ML (-140) · risk 3u","score":"Owner-confirmed WIN","outcome":"WIN","cents":214,"estimated":false});
+/* December 28, 2026 — owner-confirmed 2–2; 3u flat risk per ticket. */
+picks.push(
+{"date":"2026-12-28","sport":"NHL","pick":"Buffalo Sabres ML (-130) · risk 3u","score":"Owner-confirmed graded ticket","outcome":"LOSS","cents":-300,"estimated":false},
+{"date":"2026-12-28","sport":"NBA","pick":"Minnesota Timberwolves +6 (-115) · risk 3u","score":"Owner-confirmed graded ticket","outcome":"WIN","cents":261,"estimated":false},
+{"date":"2026-12-28","sport":"NCAAB","pick":"Cornell +16 (-110) · risk 3u","score":"Owner-confirmed graded ticket","outcome":"LOSS","cents":-300,"estimated":false},
+{"date":"2026-12-28","sport":"NFL","pick":"Detroit Lions vs New York Giants — Under 51.5 (-115) · risk 3u","score":"Owner-confirmed graded ticket","outcome":"WIN","cents":261,"estimated":false}
+);
 picks.sort((a,b)=>b.date.localeCompare(a.date));
 
 const historicalPicks=picks.slice();
